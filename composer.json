@@ -1,0 +1,43 @@
+{
+  "name": "concept24/nova-astrotranslatable",
+  "description": "An astrotomic/laravel-translatable extension for Laravel Nova.",
+  "keywords": [
+    "laravel",
+    "nova",
+    "translatable",
+    "i18n",
+    "translate",
+    "astrotomic"
+  ],
+
+  "license": "MIT",
+  "require": {
+    "php": ">=8.0",
+    "laravel/nova": "^4.12",
+    "nova-kit/nova-packages-tool": "^1.0",
+    "astrotomic/laravel-translatable": "^11.10"
+  },
+  "autoload": {
+    "psr-4": {
+      "Kiritokatklian\\NovaAstrotranslatable\\": "src/"
+    }
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "Kiritokatklian\\NovaAstrotranslatable\\FieldServiceProvider"
+      ]
+    }
+  },
+  "config": {
+    "sort-packages": true
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true,
+  "repositories": [
+    {
+      "type": "composer",
+      "url": "https://nova.laravel.com"
+    }
+  ]
+}
