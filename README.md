@@ -147,3 +147,4 @@ When using this field inside a BelongsToMany as a pivot field with `->allowDupli
 ## License
 
 This project is open-sourced software licensed under the [MIT license](LICENSE.md).
+
