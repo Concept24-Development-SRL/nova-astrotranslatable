@@ -128,16 +128,11 @@ class TranslatableFieldMixin
                 $realAttribute = FieldServiceProvider::normalizeAttribute($this->meta['translatable']['original_attribute'] ?? $attribute);
                 $value = $request->{$realAttribute};
 
-                if($request->editMode == 'create') {
-                    foreach ($locales as $localeKey => $localeName) {
-                        $translationEntry = $model->translateOrNew($localeKey);
+                // The original package was modified here to handle null cases for locales, which previously caused errors during updates.
+                foreach ($locales as $localeKey => $localeName) {
+                    $translationEntry = $model->translateOrNew($localeKey);
 
-                        $translationEntry->{$realAttribute} = $value[$localeKey] ?? '';
-                    }
-                } else {
-                    foreach ($locales as $localeKey => $localeName) {
-                        $model->translate($localeKey)->{$realAttribute} = $value[$localeKey] ?? '';
-                    }
+                    $translationEntry->{$realAttribute} = $value[$localeKey] ?? '';
                 }
             });
 
